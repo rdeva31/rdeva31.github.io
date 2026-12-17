@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance Reviews</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; max-width: 800px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+h1, h2, h3 { line-height: 1.25; }
+h2 { border-bottom: 1px solid #ddd; padding-bottom: .3rem; margin-top: 2.5rem; }
+li { margin-bottom: .5rem; }
+</style>
+</head>
+<body>
+<h1>Performance Reviews</h1>
+<h2>2024</h2>
+<h3>Brag Sheet</h3>
+<ul>
+<li><strong>Autonomous Core Dumps for CPU crash collection</strong>: I&#x27;m happy that I was able to influence external Vendor (Intel) to deliver a product that meets the amazon bar. This has allowed us to</li>
+</ul>
+<ol>
+<li>establish a process where we can re-earn the trust of Core Components team in delivering vetted core dumps at NPI stage,</li>
+<li>delight our customer (EC2) by being able to provide a path to backport our solution to already launched products and reduce their ops load (Tetra)</li>
+<li>reduce development time for BMC devs by having them refocus on customer-impacting features rather than turning into Intel&#x27;s engineers. [GNR ACD looks like it&#x27;ll be ready in less than 2 weeks, compared to the <em>months</em> it took for SPR ACD]</li>
+</ol>
+<ul>
+<li><strong>Hopper AFR</strong>: I contributed to the <em>reduction</em> of ~1200 bps in Gen7i AFR by delivering (some by proxy via team members) of the following features: 1) VR + Blackbox snapshotting, 2) PMIC register dumps [ported to Gen7a, with incremental effort] 3) ACD. Furthermore I delivered these features (at a higher bar than ask) by enabling them to work at scale by integrating them with upstream services like Watson [stakeholder ask for 2+ years], and reducing stakeholder friction in access this data [Deerstalker/Guncrush integration]. AFR estimates taken from Gen7 x86 AFR Update - 12/13/23.</li>
+<li><strong>Hire &amp; Develop the Best</strong>: I have spent efforts in training various L4s and new L5s to be effective at Amazon. Quantitatively speaking, 2 L4s under srisud are on track to become L5s on the basis on projects that I helped them deliver. Qualitatively speaking, I have directly help atleast 3 engineers reporting to boyali become better owners of their projects and become competent operators. I&#x27;ve also had shadows for pretty much every one of my oncall rotations in the last year. As part of this, I was also able to work with people like aae@ in Harrier to help accelerate delivery of the platform. I coached him to find features to cut, or provide alternative paths to delivery that didn&#x27;t depend on spending engineering resources (or defer engineering cost). I would also highlight the impact I&#x27;ve had on the PSC org (milanba@/jelund@) by pushing them to develop features that contribute back to the larger BMC team.</li>
+</ul>
+<h3>Blame Sheet</h3>
+<ul>
+<li><strong>Customer Obsession</strong>: In a nutshell I need to find how to make better use of my independence. Sometimes it&#x27;s easy: customer demands something urgently. But the more impactful way is to be able to look down the road and anticipate problems.</li>
+<li><strong>Think Big</strong>: I have done an inadequate job in expanding my scope out of the BMC and impact the business proactively. There are stakeholders who want work from us/me (e.g. ANPA, DCOs HWEng leadership). I need to engage them better.</li>
+<li><strong>Insist on Highest Standards</strong>: To some degree this is a personality flaw to correct. In many cases, I&#x27;m willing to extend &quot;engineering sympathy&quot; and provide my approval of short-sighted decisions because it allows us to deliver. This needs to be balanced by some amount of engineering rigor to force junior engineers to design features, not fixes.</li>
+</ul>
+<h2>2025</h2>
+<h3>Deliverables as an IC</h3>
+<p><strong>1. G7e</strong>: I owned scoping of the first HMC-less BMC from design through mid-GA before handing off to an L5. Based on the results, the project was in good enough shape for an L4 to deliver independently and almost 2 months ahead of schedule, which is rare for the BMC team. At a quality level, G7e was the first Accelerator product to ship from factory with all tests passing, demonstrating the strong foundation established during my ownership.</p>
+<p><strong>2. Hardware Specification</strong> (WIP, but most significant work done): Wrote a hardware specification for the BMCs that captured the lessons learned from the last ~5 years of Halon. This is a future-focused initiative designed to reduce low-value efforts in shipping NPIs by providing clear technical guidelines and requirements.</p>
+<h3>Deliverables through Others</h3>
+<p><strong>1. NitroSafe Mode</strong>: Worked with NitroFirmware Team (bhkalla) to ship NitroSafe mode with all flavours for Gen8 servers. Took part in defining the design between NSC, K2 and the BMC. Also shaped the security audit by influencing AppSec to pull back from unreasonable demands on &#x27;safety&#x27;. Also took part in defining requirements for the monitoring by engaging RunBMC and CoFi.</p>
+<p><strong>2. Hot Plugging I2C Devices</strong>: Worked with SESH (nickrigh) to finally productize a 2 year old design on handling devices on different power domains. This has led to better outcome for our customers who will no longer receive false positive SELs, and can rely on better quality of data from the BMC.</p>
+<p><strong>3. Standby Power</strong>: Worked with the MLA team to develop a BMC feature that reduced idle power (~4.2 kW per server) on Teton2 servers.</p>
+<h3>Deliverables at Team Level</h3>
+<p><strong>1. Code Review Improvements</strong>: Set up linters and refactored our review requirements so that the team is able to move faster in merging CRs. These process improvements streamlined our development workflow and reduced bottlenecks in the code review process. This enabled away teams like SESH and MLA to move faster, while meeting the quality bar imposed by the &quot;Core BMC&quot; team.</p>
+<p><strong>2. Eagle Eye</strong>: Worked with the FBS + Firmware Flow team to migrate our ODM code sharing infrastructure away from CodeCommit to EagleEye. I collaborated with the FBS+FF team to define the features they needed to deliver prior to running the transition, ensuring a smooth migration process for the team. At an organisational level, EagleEye improves security by providing access controls over sourcecode, and tracks provenance of ODM submitted artifacts.</p>
+<p><strong>3. Design Doc Reviews</strong>: While this is normally the part of every engineer&#x27;s time, I&#x27;m highlighting this because I/we successfully pushed back against several docs/feature that (1) introduced complexity, (2) added no value to the organisation as a whole (i.e didn&#x27;t focus enough on root causes). Examples: K2 Discrete Sensor SELs, Sensor loop changes to accommodate new program requirements.</p>
+<h3>Potential</h3>
+<p><strong>NitroSafe Mode</strong></p>
+<ul>
+<li>You drive improvements that enable your organization to effectively insist on the highest operational excellence standards.</li>
+<li>You align teams across your organization towards cohesive technical strategies/vision.</li>
+<li>Coworkers and leadership within your organization choose to incorporate your feedback because it is meaningful, actionable, and demonstrates good judgement.</li>
+</ul>
+<p><strong>Design Doc Reviews</strong></p>
+<ul>
+<li>You understand that your words have a large impact. You respectfully drive closure on contentious topics.</li>
+<li>You simplify, reducing software and system duplication within your organization.</li>
+</ul>
+<p><strong>Standby Power</strong></p>
+<ul>
+<li>Your delivery directly ties to organization-level goals.</li>
+</ul>
+<h3>Leadership Principles</h3>
+<p><strong>1. Invent and Simplify</strong>: Design Doc Reviews, Hardware Specification.</p>
+<p><strong>2. Deliver Results</strong>: G7e, Eagle Eye, Code Review Improvements.</p>
+<p><strong>3. Hire and Develop the Best</strong>: I&#x27;ve spent cycles working with fellow engineers to help: 1) author design docs, 2) help scope requirements, 3) work with them to simplify customer asks, as well as help with network with other teams so that they&#x27;re able to leverage other parts of amazon, 4) Just good ole&#x27; newbie training (especially members of SESH and PSC).</p>
+<ul>
+<li>Longlive PSC Development: Firmware update Feature support for Longlive PSCs; [Linux-halon] drivers:pmbus:longlive: Add LongLive ATS driver (CR-183333254)</li>
+<li>SESH: [SCOUT] AC Power Loss, SEL registration; FSB controller FW update; Sensor loop improvements</li>
+</ul>
+<h3>Opportunity Areas</h3>
+<p><strong>1. Earn Trust</strong>: My work on DraftBMCFeatureMap was the lowlight of the past year. I need to be more crystal clear in driving outcomes. I would also note that I need to follow through on submitting a roadmap and providing a template for executing a roadmap to the rest of the team.</p>
+<p><strong>2. Bias for Action</strong>: This is intentional. I&#x27;ve been biasing <em>against</em> Bias for Action, because experience is telling me that a quick kneejerk solution often doesn&#x27;t age well, especially for problems that are likely to re-occur. This has resulted in me pushing back against simple solutions even though there&#x27;s timeline pressure to deliver a product. I need to continue finding the right balance.</p>
+<p><strong>3. Customer Obsession</strong>: This is a mixed bag. While I&#x27;m able to keep the customer in mind in structured projects (e.g. G7e), it&#x27;s a lot less straightforward to do so in day to day activities, especially when the customer is 3 layers away, and can&#x27;t articulate their problems very well.</p>
+<h2>2026 H1</h2>
+<h3>Deliverables as an IC</h3>
+<p><strong>1. G7C23</strong></p>
+<ul>
+<li>Owned delivery of the EC2 G7C23 instance type. This was the first unibody JBOG from AWS that absorbed SMC capabilities into the BMC.</li>
+<li>Guided sister teams in debugging ~7 thermal and power related issues throughout the program (D445943063, D456664764, P454615742, HALON-20505, D475894310).</li>
+<li>Worked on features that enable the first metal instances on a JBOG (to be GA&#x27;ed). Simplified the proposed design from EC2 to make this achievable.</li>
+</ul>
+<p><strong>2. Second Source BMC</strong></p>
+<ul>
+<li>Worked with sister teams to determine how to intercept Gen8 servers with a second source BMC and defined the path forward for future generations. This eliminates single-vendor dependency and establishes supply chain resilience for Gen8+ BMC platforms.</li>
+<li>Engaged external suppliers and guided the organization in selecting Nuvoton as the second source BMC for future platforms.</li>
+<li>Secured buy-in from L8 leadership on the second source strategy.</li>
+</ul>
+<p><strong>3. EC2G7E21</strong></p>
+<ul>
+<li>Improved operational aspects of G7e.</li>
+<li>Fixed a memory leak (V2162905437) that affected all JBOGs.</li>
+<li>Built infrastructure enabling firmware updates of Power Devices (to be leveraged into Gen9 compute products).</li>
+<li>Worked with external teams on COE-377628 to simplify a hardware respin.</li>
+<li>Improved Beta test pass rate to 97%.</li>
+</ul>
+<p><strong>4. Addressed Security Vulnerabilities</strong></p>
+<ul>
+<li>Assessed security findings from LLM tools. Drove fixes and coordination of deployment for High Severity issues.</li>
+<li>Reviewed Linux Kernel CVEs to form a strategy for classifying impact.</li>
+<li><em>Note: I&#x27;m not counting in any pending work that will be delivered in future</em></li>
+</ul>
+<h3>Deliverables through Others</h3>
+<p><strong>1. Linux Kernel 6.x</strong> (via ngquoc@)</p>
+<ul>
+<li>Helped deliver Linux Kernel 6.x. Debugged pipeline and fleet issues.</li>
+<li>Guided delivery of features (especially in FSC) that required re-writes due to upstream breakages.</li>
+</ul>
+<p><strong>2. Retimer Issues</strong></p>
+<ul>
+<li>Worked on Retimer issues that blocked intercept of Mustang/Tetra1X (P360035337).</li>
+<li>Worked with ycl@ (JBOG team), ydeleleg@ (JBOG team), jchrv@ (MLA team), ashnav@ (MLA team) to devise a workaround for SLD issues related to retimers. This led to the productisation of Graceful Reboot and newer features currently being developed.</li>
+</ul>
+<p><strong>3. NPI Feature Delivery</strong></p>
+<ul>
+<li>Took part in simplifying features and delivery for Tiger, Bahubali intercept, and Carat/Gondola.</li>
+</ul>
+<h3>Deliverables at Team Level</h3>
+<p><strong>1. Halon Design Doc Sessions</strong></p>
+<ul>
+<li>Owned the Halon Design Doc sessions. Reviewed and guided the team on 41 docs.</li>
+<li>Drove the team to significantly simplify designs (e.g. Switch CPLD live updates, NitroBox support). Also rejected building SKU-specific bus arbitrators for some Outpost products, avoiding unnecessary complexity.</li>
+<li>Influenced other L6s to increase their scope of work to solve similar but orthogonal problems (e.g. linkfarm, which was originally scoped to just fix a FSC issue).</li>
+</ul>
+<p><strong>2. Hire and Develop the Best</strong></p>
+<ul>
+<li>Participated in 17 interviews.</li>
+<li>Provided 4 internal promotion feedbacks.</li>
+</ul>
+</body>
+</html>
